@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>强制粘贴助手设置</title>
+    <link rel="stylesheet" href="styles/ui.css">
+  </head>
+  <body class="options-page">
+    <main class="options">
+      <header class="options__header">
+        <h1>强制粘贴助手设置</h1>
+        <p>右键输入框选择“强制粘贴”，或使用快捷键 Alt+Shift+V。</p>
+      </header>
+
+      <section class="settings-grid">
+        <label class="field">
+          <span>输入模式</span>
+          <select id="strategy">
+            <option value="typing">逐字模拟：最接近手动输入，适合拦截 paste 的网站</option>
+            <option value="smart">智能快速：先用浏览器插入命令，失败后再模拟输入</option>
+            <option value="direct">直接写入：最快，但部分前端框架可能感知不到</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>每字延迟（毫秒）</span>
+          <input id="typingDelayMs" type="number" min="0" max="500" step="1">
+        </label>
+
+        <label class="field">
+          <span>每次写入字符数</span>
+          <input id="chunkSize" type="number" min="1" max="100" step="1">
+        </label>
+
+        <label class="field">
+          <span>最大粘贴字符数</span>
+          <input id="maxChars" type="number" min="1" max="500000" step="100">
+        </label>
+
+        <label class="check">
+          <input id="dispatchKeyboardEvents" type="checkbox">
+          <span>逐字模拟时发送键盘事件</span>
+        </label>
+
+        <label class="check">
+          <input id="clearBeforePaste" type="checkbox">
+          <span>粘贴前清空当前输入框</span>
+        </label>
+
+        <label class="check">
+          <input id="showToast" type="checkbox">
+          <span>在页面右下角显示执行结果</span>
+        </label>
+      </section>
+
+      <footer class="actions">
+        <button id="save" class="button button--primary" type="button">保存设置</button>
+        <button id="reset" class="button" type="button">恢复默认</button>
+        <span id="status" role="status"></span>
+      </footer>
+    </main>
+
+    <script src="src/defaults.js"></script>
+    <script src="src/options.js"></script>
+  </body>
+</html>

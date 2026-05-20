@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>强制粘贴助手</title>
+    <link rel="stylesheet" href="styles/ui.css">
+  </head>
+  <body class="popup-page">
+    <main class="popup">
+      <header class="popup__header">
+        <div>
+          <h1>强制粘贴助手</h1>
+          <p>把剪贴板文本写入当前输入框</p>
+        </div>
+      </header>
+
+      <button id="pasteNow" class="button button--primary" type="button">立即强制粘贴</button>
+
+      <section class="panel">
+        <label class="field">
+          <span>输入模式</span>
+          <select id="strategy">
+            <option value="typing">逐字模拟</option>
+            <option value="smart">智能快速</option>
+            <option value="direct">直接写入</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>每字延迟</span>
+          <input id="typingDelayMs" type="number" min="0" max="500" step="1">
+        </label>
+
+        <label class="check">
+          <input id="showToast" type="checkbox">
+          <span>显示页面提示</span>
+        </label>
+      </section>
+
+      <footer class="popup__footer">
+        <span id="status" role="status"></span>
+        <button id="openOptions" class="link-button" type="button">更多设置</button>
+      </footer>
+    </main>
+
+    <script src="src/defaults.js"></script>
+    <script src="src/popup.js"></script>
+  </body>
+</html>

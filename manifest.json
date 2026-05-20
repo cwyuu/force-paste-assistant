@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "强制粘贴助手",
+  "version": "0.1.0",
+  "description": "在右键菜单中加入“强制粘贴”，把剪贴板文本模拟为手动输入写入当前输入框。",
+  "homepage_url": "https://github.com/cwyuu/force-paste-assistant",
+  "permissions": [
+    "activeTab",
+    "clipboardRead",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "强制粘贴助手",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "force-paste": {
+      "suggested_key": {
+        "default": "Alt+Shift+V",
+        "mac": "Alt+Shift+V"
+      },
+      "description": "执行强制粘贴"
+    }
+  }
+}
